@@ -189,6 +189,10 @@ class $modify(LiveBotPlayLayer, PlayLayer) {
     void onOpenBotStudio(CCObject*) {
         BotMenuPopup::open();
     }
+
+    void openBotStudioAfterResume(float) {
+        BotMenuPopup::open();
+    }
 };
 
 class $modify(LiveBotPlayerObject, PlayerObject) {
@@ -234,7 +238,15 @@ class $modify(LiveBotPauseLayer, PauseLayer) {
     }
 
     void onOpenBotStudio(CCObject*) {
-        BotMenuPopup::open();
+        auto* playLayer = s_currentPlayLayer;
+        if (!playLayer) {
+            BotMenuPopup::open();
+            return;
+        }
+        this->onResume(nullptr);
+        playLayer->scheduleOnce(
+            schedule_selector(LiveBotPlayLayer::openBotStudioAfterResume), 0.f
+        );
     }
 };
 
