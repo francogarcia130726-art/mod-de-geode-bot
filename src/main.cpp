@@ -225,16 +225,12 @@ class $modify(LiveBotPauseLayer, PauseLayer) {
             menu_selector(LiveBotPauseLayer::onOpenBotStudio));
         if (!button) return;
         button->setID("livebot-open-studio");
-        if (auto* menu = this->getChildByID("right-button-menu")) {
-            menu->addChild(button);
-            menu->updateLayout();
-        } else {
-            auto* fallbackMenu = CCMenu::create();
-            fallbackMenu->addChild(button);
-            auto const win = CCDirector::get()->getWinSize();
-            fallbackMenu->setPosition({ win.width - 64.f, win.height - 34.f });
-            this->addChild(fallbackMenu, 100);
-        }
+        auto* menu = CCMenu::create();
+        if (!menu) return;
+        menu->addChild(button);
+        auto const win = CCDirector::get()->getWinSize();
+        menu->setPosition({ win.width / 2.f, win.height / 2.f });
+        this->addChild(menu, 100);
     }
 
     void onOpenBotStudio(CCObject*) {
